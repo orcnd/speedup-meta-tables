@@ -26,3 +26,15 @@ Close an item only with evidence (URL, what was visible, which check was clean).
 | 5 | Plugin Check | `wp plugin check speedup-meta-tables --include-experimental` on dist | done | "No errors found", 2026-11-26 |
 | 6 | Lab checks on 0.1.1 (fresh install, learned and built from scratch) | verify, edge, wptest, race | done | 154 queries 0 differences; 6 of 6 edge cases; 855 comparisons 0 differences; 0 stale rows. The timing benchmark in `benchmarks/` was not repeated (0.1.0). |
 | 7 | Upload | https://wordpress.org/plugins/developers/add/ | open | the owner uploads `dist/speedup-meta-tables.zip` |
+
+# Checklist: 0.1.2 (first WordPress.org release)
+
+| # | Item | Page / command | Status | Evidence |
+|---|---|---|---|---|
+| 1 | Learning speed claims | readme "How soon does it help?" | done | admin requests all recorded, threshold 20, Build now takes every pattern; lab: default plan 1 pattern, after Build now 43 |
+| 2 | Numbers in readme | `benchmarks/results/replay.json`, `charts/summary.json` | done | each figure checked; "3.1 s to 2 ms" corrected to 3.4 ms |
+| 3 | Same results | verify.php | done | 154 queries, 0 differences (after refreshing the stale expected cache) |
+| 4 | Coding standards, Plugin Check | phpcs, `wp plugin check --include-experimental` on dist | done | clean; "No errors found" |
+| 5 | Readme validator | wordpress.org readme validator | done | no errors or warnings; notes: no Upgrade Notice, no donate link |
+| 6 | Listing images | `.wordpress-org/` | done | banner with the measured line, 3 screenshots (third: the query chart) |
+| 7 | WordPress-level and race tests | wptest.php, race.php | not repeated | last run on 0.1.1; 0.1.2 changes sampling and the build threshold only |

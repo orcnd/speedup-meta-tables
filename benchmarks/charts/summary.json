@@ -49,7 +49,7 @@
    ],
    [
     "P7",
-    "Sort by shelf, products without a shelf included",
+    "Sort by shelf, unshelved ones included",
     33242.747,
     0.351
    ],
@@ -301,7 +301,7 @@
    ],
    [
     "P7",
-    "Sort by shelf, products without a shelf included",
+    "Sort by shelf, unshelved ones included",
     32493.546843528748,
     377.94995307922363,
     true

@@ -137,7 +137,7 @@ class SpeedUp_Meta_Tables_Admin {
 		);
 		$done   = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a message.
 		$notes  = array(
-			'build'  => __( 'The build was started in the background. Reload this page in a minute.', 'speedup-meta-tables' ),
+			'build'  => __( 'The build was started in the background, for every query pattern seen so far. Reload this page in a minute or two.', 'speedup-meta-tables' ),
 			'pause'  => __( 'Paused: meta queries go to WordPress. Writes are still noted, so the tables stay correct.', 'speedup-meta-tables' ),
 			'resume' => __( 'Resumed.', 'speedup-meta-tables' ),
 			'busy'   => __( 'A build is running. Try again when it has finished.', 'speedup-meta-tables' ),
@@ -183,7 +183,7 @@ class SpeedUp_Meta_Tables_Admin {
 
 			<h2><?php esc_html_e( 'Tables', 'speedup-meta-tables' ); ?></h2>
 				<?php if ( ! $tables ) : ?>
-				<p><?php esc_html_e( 'None yet. A table is built once a query pattern has been seen often enough on a type with at least 1,000 objects.', 'speedup-meta-tables' ); ?></p>
+				<p><?php esc_html_e( 'None yet. The hourly check builds a table once a query pattern has been seen 20 times on a type with at least 1,000 objects. Build now does it right away for every pattern seen so far.', 'speedup-meta-tables' ); ?></p>
 			<?php else : ?>
 			<table class="widefat striped">
 				<thead><tr>

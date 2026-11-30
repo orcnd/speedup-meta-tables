@@ -37,7 +37,7 @@ The meta queries each screen ran, replayed 15 times; median wall time including 
 
 | Screen | | WordPress alone | With the plugin | Faster |
 |---|---|---|---|---|
-| P7 | Sort by shelf, products without a shelf included | 33.2 s | 0.35 ms | 94,709x |
+| P7 | Sort by shelf, unshelved ones included | 33.2 s | 0.35 ms | 94,709x |
 | P15 | ERP sync, 100 products one by one | 7.0 s | 4.4 ms | 1,590x |
 | P4 | Products without an EAN | 3.3 s | 8.5 ms | 384x |
 | P3 | Products without an image | 3.1 s | 3.4 ms | 909x |
@@ -86,7 +86,7 @@ admin screen itself and queries without meta are included, so the gain is smalle
 
 | Screen | | WordPress alone | With the plugin | Same items |
 |---|---|---|---|---|
-| P7 | Sort by shelf, products without a shelf included | 32.5 s | 378 ms | yes |
+| P7 | Sort by shelf, unshelved ones included | 32.5 s | 378 ms | yes |
 | P15 | ERP sync, 100 products one by one | 6.8 s | 161 ms | yes |
 | P20 | Daily scheduled sale job | 2.3 s | 178 ms | yes |
 | P4 | Products without an EAN | 2.1 s | 338 ms | no, see below |

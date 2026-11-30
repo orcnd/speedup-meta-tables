@@ -49,7 +49,7 @@ class SpeedUp_Meta_Tables {
 	public static function boot() {
 		add_action( self::CRON, array( 'SpeedUp_Meta_Tables_Planner', 'maintain' ) );
 		add_action( self::CRON_DRAIN, array( 'SpeedUp_Meta_Tables_Planner', 'drain' ) );
-		add_action( self::CRON_BUILD, array( 'SpeedUp_Meta_Tables_Planner', 'build' ) );
+		add_action( self::CRON_BUILD, array( 'SpeedUp_Meta_Tables_Planner', 'build_all' ) );
 		if ( is_admin() ) {
 			SpeedUp_Meta_Tables_Admin::boot();
 		}

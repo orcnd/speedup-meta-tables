@@ -52,10 +52,11 @@ function table(x, y, cols, rows, cw, rh) {
 
 let b = `<svg width="772" height="250" viewBox="0 0 772 250" xmlns="http://www.w3.org/2000/svg">
 	<rect width="772" height="250" fill="${C.bg}"/>
-	<text x="36" y="96" font-size="44" font-weight="700" fill="${C.text}" letter-spacing="-0.5">SpeedUp</text>
-	<text x="36" y="144" font-size="44" font-weight="700" fill="${C.text}" letter-spacing="-0.5">Meta Tables</text>
-	<text x="38" y="182" font-size="16" fill="${C.soft}">Slow meta queries, answered from</text>
-	<text x="38" y="204" font-size="16" fill="${C.soft}">narrow tables it builds on its own.</text>
+	<text x="36" y="88" font-size="44" font-weight="700" fill="${C.text}" letter-spacing="-0.5">SpeedUp</text>
+	<text x="36" y="136" font-size="44" font-weight="700" fill="${C.text}" letter-spacing="-0.5">Meta Tables</text>
+	<text x="38" y="176" font-size="16" fill="${C.soft}">Slow meta queries, answered from</text>
+	<text x="38" y="197" font-size="16" fill="${C.soft}">narrow tables it builds on its own.</text>
+	<text x="38" y="228" font-size="13" font-weight="600" fill="${C.blue}">Test store, median meta SQL: 99 ms → 0.66 ms</text>
 	<g>${pile(420, 18, 21, 10.5, 110)}</g>
 	<path d="M548 125 H586" stroke="${C.soft}" stroke-width="2.5" fill="none"/>
 	<path d="M580 118 L590 125 L580 132" stroke="${C.soft}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>

@@ -37,7 +37,7 @@ class SpeedUp_Meta_Tables_Cli {
 	}
 
 	/**
-	 * Builds the tables of the current plan now.
+	 * Builds tables now for every query pattern seen so far (like the "Build now" button).
 	 *
 	 * ## OPTIONS
 	 *
@@ -48,7 +48,7 @@ class SpeedUp_Meta_Tables_Cli {
 	 * @param array $assoc_args Named arguments.
 	 */
 	public function build( $args, $assoc_args ) {
-		$r = SpeedUp_Meta_Tables_Planner::build( isset( $assoc_args['wait'] ) ? (int) $assoc_args['wait'] : null );
+		$r = SpeedUp_Meta_Tables_Planner::build( isset( $assoc_args['wait'] ) ? (int) $assoc_args['wait'] : null, true );
 		if ( isset( $r['error'] ) ) {
 			WP_CLI::error( $r['error'] );
 		}

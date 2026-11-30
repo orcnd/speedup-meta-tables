@@ -1,10 +1,10 @@
 # Status
 
-Updated 2026-11-26.
+Updated 2026-11-30.
 
-- Version: 0.1.0, released on GitHub 2026-11-26 (v0.1.0, zip attached)
+- Version: 0.1.2 prepared (GitHub v0.1.1 released 2026-11-26)
 - Repository: github.com/orcnd/speedup-meta-tables (public), first commit 01a415d
-- WordPress.org: 0.1.1 prepared for submission (listing images in `.wordpress-org/`); the owner uploads the zip
+- WordPress.org: approved 2026-11-30 (https://wordpress.org/plugins/speedup-meta-tables); 0.1.2 staged in `../speedup-meta-tables-svn`, not committed
 
 ## Done
 

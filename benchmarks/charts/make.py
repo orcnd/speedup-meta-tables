@@ -68,15 +68,15 @@ def legend(x, y):
 def dumbbell(rows, title_note, lo, hi, out):
     """rows: [(code, name, stock ms, plugin ms)] drawn on a log axis, slowest first."""
     rows = sorted(rows, key=lambda r: -r[2])
-    left, right, top, rh = 300, 70, 62, 20
+    left, right, top, rh = 300, 70, 82, 20
     width = 860
     plot = width - left - right
     height = top + rh * len(rows) + 34
     lmin, lmax = math.log10(lo), math.log10(hi)
     x = lambda v: left + plot * (math.log10(max(lo, min(hi, v))) - lmin) / (lmax - lmin)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" class="s" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title_note)}">', STYLE, f'<rect class="bg" width="{width}" height="{height}" rx="6"/>']
-    o.append(legend(left, 18))
-    o.append(f'<text x="8" y="22" font-size="12" class="t2">{esc(title_note)}</text>')
+    o.append(legend(8, 18))
+    o.append(f'<text x="8" y="44" font-size="12" class="t2">{esc(title_note)}</text>')
     tick = lo
     while tick <= hi * 1.0001:
         tx = x(tick)
@@ -126,7 +126,7 @@ def main():
     for k, x in rp.items():
         if 'stock' in x and ARM in x and x['stock']['q'] > 0:
             rows.append((k, NAMES.get(k, ['', k])[1], x['stock']['wall'], x[ARM]['wall']))
-    dumbbell(rows, 'meta SQL time per screen, median of 15 runs, log scale', 0.1, 100000, os.path.join(HERE, 'queries.svg'))
+    dumbbell(rows, 'Meta SQL time per screen, median of 15 runs, log scale', 0.1, 100000, os.path.join(HERE, 'queries.svg'))
     sp = [a / b for _, _, a, b in rows if b > 0]
     summary['queries'] = {
         'screens': len(rows),
@@ -148,7 +148,7 @@ def main():
         for k, x in pg.items():
             if 'stock' in x and ARM in x and x['stock']['n']:
                 prow.append((k, NAMES.get(k, ['', k])[1], x['stock']['wall'], x[ARM]['wall'], x.get('same', {}).get(ARM)))
-        dumbbell([r[:4] for r in prow], 'whole page time, median of 7 loads, log scale', 10, 100000, os.path.join(HERE, 'pages.svg'))
+        dumbbell([r[:4] for r in prow], 'Whole page time, median of 7 loads, log scale', 10, 100000, os.path.join(HERE, 'pages.svg'))
         summary['pages'] = {
             'screens': len(prow),
             'stock_median_ms': statistics.median(r[2] for r in prow),

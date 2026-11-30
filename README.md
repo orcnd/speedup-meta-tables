@@ -23,11 +23,13 @@ text column or a `LIKE '%term%'` still reads most of the table.
 
 ## What the plugin does
 
-1. **It watches.** For one request in ten, every meta query that it cannot answer yet is reduced to its shape: which
-   keys, which operators, which sort, which post type. Values and search terms are not kept.
-2. **It builds.** Once an hour it looks at the shapes. For a shape it has seen often, on a type with at least 1,000
+1. **It watches.** On every admin request and one front-end request in ten, each meta query it cannot answer yet is
+   reduced to its shape: which keys, which operators, which sort, which post type. Values and search terms are not
+   kept.
+2. **It builds.** Once an hour it looks at the shapes. For a shape it has seen 20 times, on a type with at least 1,000
    objects, it builds `speedup_meta_table_N`: one row per object, one column per key and cast, and the indexes that
-   shape needs. Counters, text search tables and a few flag columns are added where the queries call for them.
+   shape needs. Counters, text search tables and a few flag columns are added where the queries call for them. The
+   "Build now" button does the same right away, for every shape seen so far.
 3. **It answers.** In the `query` filter of `wpdb` it recognizes the same shape again and rewrites the SQL to read the
    narrow table. Anything it does not fully understand goes to WordPress unchanged.
 4. **It follows writes without touching them.** Every write still goes to the meta tables. The plugin notes which
@@ -116,13 +118,13 @@ in the issues.
 | | |
 |---|---|
 | `wp speedup-meta status` | State, tables, the current plan |
-| `wp speedup-meta build [--wait=60]` | Build the tables of the current plan now |
+| `wp speedup-meta build [--wait=60]` | Build tables now for every pattern seen so far, like the "Build now" button |
 | `wp speedup-meta drain` | Copy objects waiting in the queue, repair unknown kinds |
 | `wp speedup-meta repair` | Compare every copy with the meta tables, after writes outside WordPress |
 | `wp speedup-meta drop` | Drop every table; the learned shapes stay |
 | `speedup_meta_tables_enabled` | Filter: `false` sends this request's reads to WordPress (writes are still noted) |
-| `speedup_meta_tables_sample_rate` | Filter: record one request in N (default 10) |
-| `speedup_meta_tables_min_hits` | Filter: sightings a shape needs before it gets a table (default 50) |
+| `speedup_meta_tables_sample_rate` | Filter: record one request in N (default 1 on admin screens, 10 on the front end) |
+| `speedup_meta_tables_min_hits` | Filter: sightings a shape needs before the hourly check builds a table for it (default 20, 1 after "Build now") |
 | `speedup_meta_tables_min_objects` | Filter: objects a type needs (default 1,000) |
 | `speedup_meta_tables_keep_days` | Filter: days a shape stays after it was last seen (default 30) |
 | `speedup_meta_tables_build_wait` | Filter: seconds a build waits after stopping reads (default 60) |

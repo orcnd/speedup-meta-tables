@@ -60,3 +60,7 @@ describes it.
   loaded the old registry finish.
 - Search terms and values are never stored in the observed shapes; only empty strings and range numbers stay.
 - MariaDB and database drop-ins are refused (untested), not guessed at.
+- Admin requests are all recorded (the screens with slow meta filters get little traffic); the front end one in ten.
+  The hourly check needs 20 sightings; "Build now" and `wp speedup-meta build` take every pattern seen and store
+  `min_hits` 1 in the state option, so the hourly check keeps those tables (0.1.2: with 50 sightings at one in ten an
+  admin filter would have taken weeks).

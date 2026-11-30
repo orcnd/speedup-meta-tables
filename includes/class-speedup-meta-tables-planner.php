@@ -177,8 +177,8 @@ class SpeedUp_Meta_Tables_Planner {
 	 */
 	public static function plan(): array {
 		global $wpdb;
-		/** Minimum weighted sightings of a pattern. */
-		$min_hits = (int) apply_filters( 'speedup_meta_tables_min_hits', 50 );
+		/** Minimum weighted sightings of a pattern; 1 once the owner pressed "Build now". */
+		$min_hits = max( 1, (int) apply_filters( 'speedup_meta_tables_min_hits', self::state()['min_hits'] ?? 20 ) );
 		/** Minimum objects of the types a table would hold. */
 		$min_objects = (int) apply_filters( 'speedup_meta_tables_min_objects', 1000 );
 		/** Days a pattern stays in the plan after it was last seen. */
@@ -285,15 +285,23 @@ class SpeedUp_Meta_Tables_Planner {
 	}
 
 	/**
+	 * "Build now": tables for every pattern seen so far.
+	 */
+	public static function build_all() {
+		self::build( null, true );
+	}
+
+	/**
 	 * Builds the tables of the current plan next to the old ones, switches over and drops the old ones.
 	 *
 	 * While it builds, reads go to the meta tables and every write is noted, so nothing written meanwhile is lost.
 	 *
-	 * @param int|null $wait Seconds to wait after reads stop, so requests that still use the old tables finish.
+	 * @param int|null $wait       Seconds to wait after reads stop, so requests that still use the old tables finish.
+	 * @param bool     $everything Build for every pattern seen so far, now and in later hourly checks.
 	 * @return array Result for the caller: tables, ms, error.
 	 * @throws Throwable Inside, when the copy fails; it is caught and returned as the error.
 	 */
-	public static function build( $wait = null ): array {
+	public static function build( $wait = null, bool $everything = false ): array {
 		global $wpdb;
 		if ( '' !== SpeedUp_Meta_Tables::unsupported() ) {
 			return array( 'error' => SpeedUp_Meta_Tables::unsupported_text() );
@@ -308,6 +316,9 @@ class SpeedUp_Meta_Tables_Planner {
 		$t0 = microtime( true );
 		try {
 			SpeedUp_Meta_Tables::create_tables();
+			if ( $everything ) {
+				self::set_state( array( 'min_hits' => 1 ) );
+			}
 			$plan = self::plan();
 			if ( ! $plan['shapes'] ) {
 				self::drop_all();

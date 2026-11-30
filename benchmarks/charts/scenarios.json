@@ -5,7 +5,7 @@
  "P4":  ["Products", "Products without an EAN", "NOT EXISTS or empty", "assumed"],
  "P5":  ["Products", "Sort by purchase cost", "numeric sort", "assumed"],
  "P6":  ["Products", "Sort by total sales", "numeric sort", "complaint"],
- "P7":  ["Products", "Sort by shelf, products without a shelf included", "EXISTS or NOT EXISTS + sort", "assumed"],
+ "P7":  ["Products", "Sort by shelf, unshelved ones included", "EXISTS or NOT EXISTS + sort", "assumed"],
  "P8":  ["Products", "Reorder list: supplier and stock range", "3 conditions + numeric sort", "assumed"],
  "P9":  ["Products", "Sale ends within 30 days", "number range + sort", "assumed"],
  "P10": ["Products", "On sale and in stock", "numeric > and equality", "assumed"],

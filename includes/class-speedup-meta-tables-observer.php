@@ -48,11 +48,12 @@ class SpeedUp_Meta_Tables_Observer {
 	 */
 	public static function boot( bool $reads ) {
 		/**
-		 * One request in this many records the meta queries it runs.
+		 * One request in this many records the meta queries it runs. Admin screens, where slow meta filters live and
+		 * traffic is low, record every request by default; the front end one in ten.
 		 *
 		 * @param int $rate Sample rate, 1 records every request.
 		 */
-		self::$rate = max( 1, (int) apply_filters( 'speedup_meta_tables_sample_rate', 10 ) );
+		self::$rate = max( 1, (int) apply_filters( 'speedup_meta_tables_sample_rate', is_admin() ? 1 : 10 ) );
 		self::$on   = $reads && 1 === random_int( 1, self::$rate );
 	}
 
